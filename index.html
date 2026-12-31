@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f5c3b">
+<title>PlastiControl · Finca Árboles</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--tx:#1d2b24;--mut:#5d6d65;--g:#1f5c3b;--gl:#e3f1e9;--am:#8a5a00;--aml:#fff3d6;--gr:#e9ecea;--bd:#d7dfda}
+@media (prefers-color-scheme:dark){:root{--bg:#10170f;--card:#1a241d;--tx:#e8f0ea;--mut:#9fb0a5;--g:#6fcf97;--gl:#183626;--am:#f2c66d;--aml:#3a2f12;--gr:#26302a;--bd:#2f3d34}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+header{background:#1f5c3b;color:#fff;padding:16px 16px 14px}
+header h1{margin:0;font-size:20px}
+header p{margin:4px 0 0;font-size:13px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:14px}
+.net{font-size:12px;color:var(--mut);margin:0 0 10px}
+.net.off{color:var(--am);font-weight:600}
+input[type=search]{width:100%;padding:12px;font-size:16px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.tile b{font-size:17px}
+.tile small{display:block;margin-top:6px;font-size:12px;color:var(--mut)}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;margin-top:8px}
+.ok{background:var(--gl);color:var(--g)}.none{background:var(--gr);color:var(--mut)}.warn{background:var(--aml);color:var(--am)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--g);text-transform:uppercase;letter-spacing:.04em}
+.big{font-size:28px;font-weight:700;margin:0}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--bd);font-size:15px}
+.row:first-of-type{border-top:0}
+.row span:first-child{color:var(--mut)}.row span:last-child{text-align:right;font-weight:600}
+.note{background:var(--aml);color:var(--am);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
+a.back{display:inline-block;margin:0 0 12px;color:var(--g);font-weight:600;text-decoration:none}
+footer{max-width:760px;margin:0 auto;padding:6px 14px 24px;font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <h1>PlastiControl · Finca Árboles</h1>
+  <p>Plásticos de invernadero: instalación y lavados</p>
+</header>
+<main>
+  <p class="net" id="net"></p>
+  <div id="app"></div>
+</main>
+<footer id="foot"></footer>
+<script>
+var UPDATED="31/12/2026";
+var DATA=[{"b": "1", "area": 5375.23, "inst": "2026-03-16", "prox": "2028-12-30", "ref": "AGROLENE TRANSP 6 MM", "lav": []}, {"b": "2", "area": 5239.23, "inst": "2026-04-21", "prox": "2029-02-04", "ref": "AGROLENE TRANSP 6 MM", "lav": []}, {"b": "3A", "area": 4624.0, "inst": "2026-03-16", "prox": "2028-12-30", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cerramiento", "cuando": "sem. 45/2026", "cant": 2, "antes": false, "confirmar": false}, {"labor": "Cubierta", "cuando": "sem. 10/2026", "cant": 10, "antes": true, "confirmar": false}, {"labor": "Cerramiento", "cuando": "sem. 10/2026", "cant": 2, "antes": true, "confirmar": false}]}, {"b": "3B", "area": 4624.0, "inst": "2026-03-23", "prox": "2029-01-06", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cerramiento", "cuando": "sem. 45/2026", "cant": 2, "antes": false, "confirmar": false}]}, {"b": "4A", "area": 4624.0, "inst": "2026-04-01", "prox": "2029-01-15", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cerramiento", "cuando": "sem. 46/2026", "cant": 2, "antes": false, "confirmar": false}]}, {"b": "4B", "area": 4624.0, "inst": "2026-04-08", "prox": "2029-01-22", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cubierta", "cuando": "27/04/2026", "cant": 10, "antes": false, "confirmar": false}, {"labor": "Cerramiento", "cuando": "27/04/2026", "cant": 2, "antes": false, "confirmar": false}]}, {"b": "5A", "area": 4624.0, "inst": "2026-06-17", "prox": "2029-04-02", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cubierta", "cuando": "sem. 9/2026", "cant": 10, "antes": true, "confirmar": false}, {"labor": "Cerramiento", "cuando": "sem. 9/2026", "cant": 2, "antes": true, "confirmar": false}]}, {"b": "5B", "area": 4624.0, "inst": "2026-05-13", "prox": "2029-02-26", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cubierta", "cuando": "sem. 8/2026", "cant": 10, "antes": true, "confirmar": false}, {"labor": "Cerramiento", "cuando": "sem. 8/2026", "cant": 2, "antes": true, "confirmar": false}]}, {"b": "6A", "area": 2448.0, "inst": "2026-04-07", "prox": "2029-01-21", "ref": "AGROLENE TRANSP 6 MM", "lav": []}, {"b": "6B", "area": 2448.0, "inst": "2026-04-07", "prox": "2029-01-21", "ref": "AGROLENE TRANSP 6 MM", "lav": []}, {"b": "7", "area": 4488.0, "inst": "2026-03-16", "prox": "2028-12-30", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cerramiento", "cuando": "sem. 46/2026", "cant": 2, "antes": false, "confirmar": false}, {"labor": "Cubierta", "cuando": "sem. 7/2026", "cant": 11, "antes": true, "confirmar": false}, {"labor": "Cerramiento", "cuando": "sem. 7/2026", "cant": 2, "antes": true, "confirmar": false}]}, {"b": "8", "area": 5086.4, "inst": "2026-09-15", "prox": "2029-07-01", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cerramiento", "cuando": "sem. 46/2026", "cant": 2, "antes": false, "confirmar": false}, {"labor": "Cubierta", "cuando": "28/04/2026", "cant": 11, "antes": true, "confirmar": false}, {"labor": "Cerramiento", "cuando": "28/04/2026", "cant": 2, "antes": true, "confirmar": false}]}, {"b": "9", "area": 4950.4, "inst": "2026-03-23", "prox": "2029-01-06", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cerramiento", "cuando": "sem. 47/2026", "cant": 2, "antes": false, "confirmar": false}]}, {"b": "10", "area": 6936.0, "inst": "2026-04-21", "prox": "2029-02-04", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cerramiento", "cuando": "sem. 47/2026", "cant": 3, "antes": false, "confirmar": false}]}, {"b": "11", "area": 3481.6, "inst": "2026-06-01", "prox": "2029-03-17", "ref": "AGROLENE TRANSP 6 MM", "lav": []}, {"b": "12", "area": 3236.0, "inst": "2025-11-17", "prox": "2028-05-05", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cubierta", "cuando": "06/08/2026", "cant": 18, "antes": false, "confirmar": false}, {"labor": "Cerramiento", "cuando": "06/08/2026", "cant": 3, "antes": false, "confirmar": false}]}, {"b": "13", "area": 5086.4, "inst": "2025-11-17", "prox": "2028-05-05", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cubierta", "cuando": "06/08/2026", "cant": 18, "antes": false, "confirmar": false}, {"labor": "Cerramiento", "cuando": "06/08/2026", "cant": 3, "antes": false, "confirmar": false}]}, {"b": "14", "area": 4624.0, "inst": "2026-05-04", "prox": "2029-02-17", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cubierta", "cuando": "sem. 7/2026", "cant": 10, "antes": true, "confirmar": false}, {"labor": "Cerramiento", "cuando": "sem. 7/2026", "cant": 2, "antes": true, "confirmar": false}]}, {"b": "15", "area": 7860.8, "inst": "2025-10-15", "prox": "2028-07-31", "ref": "AGROLENE TRANSP 6 MM", "lav": []}, {"b": "16", "area": 4624.0, "inst": "2025-04-05", "prox": "2028-01-20", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cubierta", "cuando": "sem. 11/2026", "cant": 10, "antes": false, "confirmar": false}, {"labor": "Cerramiento", "cuando": "sem. 11/2026", "cant": 2, "antes": false, "confirmar": false}]}, {"b": "17", "area": 7860.8, "inst": "2025-06-06", "prox": "2028-03-22", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cubierta", "cuando": "sem. 44/2026", "cant": 17, "antes": false, "confirmar": false}, {"labor": "Cerramiento", "cuando": "sem. 44/2026", "cant": 3, "antes": false, "confirmar": false}, {"labor": "Cubierta", "cuando": "29/04/2026", "cant": 17, "antes": false, "confirmar": false}, {"labor": "Cerramiento", "cuando": "29/04/2026", "cant": 3, "antes": false, "confirmar": false}]}, {"b": "18", "area": 4624.0, "inst": "2024-10-20", "prox": "2027-08-06", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cubierta", "cuando": "06/08/2026", "cant": 10, "antes": false, "confirmar": true}, {"labor": "Cerramiento", "cuando": "06/08/2026", "cant": 2, "antes": false, "confirmar": true}, {"labor": "Cubierta", "cuando": "sem. 8/2026", "cant": 10, "antes": false, "confirmar": false}, {"labor": "Cerramiento", "cuando": "sem. 8/2026", "cant": 2, "antes": false, "confirmar": false}]}, {"b": "19", "area": 7860.8, "inst": "2026-02-10", "prox": "2028-11-26", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cubierta", "cuando": "06/08/2026", "cant": 17, "antes": false, "confirmar": true}, {"labor": "Cerramiento", "cuando": "06/08/2026", "cant": 3, "antes": false, "confirmar": true}]}, {"b": "20", "area": 2448.0, "inst": "2026-05-04", "prox": "2029-02-17", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cerramiento", "cuando": "sem. 47/2026", "cant": 2, "antes": false, "confirmar": false}]}, {"b": "21", "area": 6895.2, "inst": "2024-06-25", "prox": "2027-04-11", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cubierta", "cuando": "sem. 44/2026", "cant": 16, "antes": false, "confirmar": false}, {"labor": "Cerramiento", "cuando": "sem. 44/2026", "cant": 3, "antes": false, "confirmar": false}]}, {"b": "22", "area": 4624.0, "inst": "2026-04-08", "prox": "2029-01-22", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cerramiento", "cuando": "sem. 47/2026", "cant": 2, "antes": false, "confirmar": false}]}, {"b": "23", "area": 9248.0, "inst": "2025-09-18", "prox": "2028-07-04", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cubierta", "cuando": "sem. 45/2026", "cant": 17, "antes": false, "confirmar": false}, {"labor": "Cerramiento", "cuando": "sem. 45/2026", "cant": 3, "antes": false, "confirmar": false}]}, {"b": "24", "area": 4624.0, "inst": "2025-06-28", "prox": "2028-04-13", "ref": "AGROLENE TRANSP 6 MM", "lav": [{"labor": "Cubierta", "cuando": "06/08/2026", "cant": 10, "antes": false, "confirmar": false}, {"labor": "Cerramiento", "cuando": "06/08/2026", "cant": 2, "antes": false, "confirmar": false}, {"labor": "Cubierta", "cuando": "30/04/2026", "cant": 10, "antes": false, "confirmar": false}, {"labor": "Cerramiento", "cuando": "30/04/2026", "cant": 2, "antes": false, "confirmar": false}]}];
+var MS=1000*60*60*24*30.44;
+function fd(iso){var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
+function area(n){return n.toLocaleString("es-CO",{minimumFractionDigits:1,maximumFractionDigits:1});}
+function lastOf(b,labor){for(var i=0;i<b.lav.length;i++){if(b.lav[i].labor===labor)return b.lav[i];}return null;}
+function fmtLav(x){if(!x)return "Sin registro";var t=x.cuando;if(x.antes)t+=" (antes de la instalación)";if(x.confirmar)t+=" (por confirmar)";return t;}
+function tile(b){
+  var c=lastOf(b,"Cubierta"),e=lastOf(b,"Cerramiento"),has=c||e,flag=(c&&(c.antes||c.confirmar))||(e&&(e.antes||e.confirmar));
+  var cls=!has?"none":flag?"warn":"ok",txt=!has?"Sin registro de lavado":flag?"Lavado por confirmar":"Con lavado registrado";
+  return '<a class="tile" href="#'+b.b+'"><b>Bloque '+b.b+'</b><small>'+area(b.area)+' m²</small><span class="badge '+cls+'">'+txt+'</span></a>';
+}
+function list(q){
+  q=(q||"").trim().toLowerCase();
+  var h=DATA.filter(function(b){return !q||b.b.toLowerCase().indexOf(q)>-1;}).map(tile).join("");
+  document.getElementById("grid").innerHTML=h||'<p class="net">No hay bloques con ese número.</p>';
+}
+function home(){
+  document.getElementById("app").innerHTML='<input type="search" id="q" placeholder="Buscar bloque (ej. 17 o 3A)" autocomplete="off"><div class="grid" id="grid"></div>';
+  list("");
+  document.getElementById("q").addEventListener("input",function(e){list(e.target.value);});
+}
+function detail(id){
+  var b=DATA.filter(function(x){return x.b.toLowerCase()===id.toLowerCase();})[0];
+  if(!b){home();return;}
+  var now=new Date(),inst=new Date(b.inst),prox=new Date(b.prox);
+  var edad=Math.max(0,(now-inst)/MS),falta=(prox-now)/MS;
+  var fal=falta>=0?"en "+Math.round(falta)+" meses":"fecha ya cumplida";
+  var c=lastOf(b,"Cubierta"),e=lastOf(b,"Cerramiento");
+  var notas=[];
+  b.lav.forEach(function(x){if(x.antes&&notas.indexOf("antes")<0)notas.push("antes");if(x.confirmar&&notas.indexOf("conf")<0)notas.push("conf");});
+  var nh="";
+  if(notas.indexOf("antes")>-1)nh+='<div class="note">Hay lavados registrados con fecha anterior a la instalación del plástico actual. Pueden corresponder al plástico anterior; falta confirmar.</div>';
+  if(notas.indexOf("conf")>-1)nh+='<div class="note">Hay una fecha de lavado por confirmar (el reporte original tiene la fecha en duda).</div>';
+  var hist=b.lav.length?b.lav.map(function(x){return '<div class="row"><span>'+x.labor+(x.cant?' · '+x.cant+' und':'')+'</span><span>'+x.cuando+(x.antes?' *':'')+(x.confirmar?' ?':'')+'</span></div>';}).join(""):'<div class="row"><span>Sin lavados en los reportes</span><span>—</span></div>';
+  document.getElementById("app").innerHTML=
+   '<a class="back" href="#">← Todos los bloques</a>'+
+   '<div class="card"><p class="big">Bloque '+b.b+'</p><div class="row"><span>Área</span><span>'+area(b.area)+' m²</span></div></div>'+
+   '<div class="card"><h2>Plástico</h2>'+
+   '<div class="row"><span>Referencia</span><span>'+b.ref+'</span></div>'+
+   '<div class="row"><span>Instalado</span><span>'+fd(b.inst)+'</span></div>'+
+   '<div class="row"><span>Edad</span><span>'+edad.toFixed(1).replace(".",",")+' meses</span></div>'+
+   '<div class="row"><span>Próximo cambio</span><span>'+fd(b.prox)+'<br><small style="font-weight:400;color:var(--mut)">'+fal+'</small></span></div></div>'+
+   '<div class="card"><h2>Último lavado</h2>'+
+   '<div class="row"><span>Cubierta</span><span>'+fmtLav(c)+'</span></div>'+
+   '<div class="row"><span>Cerramiento</span><span>'+fmtLav(e)+'</span></div>'+nh+'</div>'+
+   '<div class="card"><h2>Historial de lavados</h2>'+hist+'<p class="net" style="margin-top:10px">* anterior a la instalación · ? fecha por confirmar</p></div>';
+  window.scrollTo(0,0);
+}
+function route(){var h=decodeURIComponent(location.hash.replace("#",""));if(h)detail(h);else home();}
+window.addEventListener("hashchange",route);
+function net(){var n=document.getElementById("net");if(navigator.onLine){n.textContent="";n.className="net";}else{n.textContent="Sin conexión: mostrando los datos guardados en este celular.";n.className="net off";}}
+window.addEventListener("online",net);window.addEventListener("offline",net);
+document.getElementById("foot").textContent="Datos actualizados al "+UPDATED+". Fuente: reportes de lavado firmados 2026 y base PlastiControl 24. Si ves una fecha por confirmar, consulta con mantenimiento.";
+net();route();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+</script>
+</body>
+</html>
