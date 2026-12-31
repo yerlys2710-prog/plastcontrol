@@ -54,10 +54,10 @@ var MS=1000*60*60*24*30.44;
 function fd(iso){var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
 function area(n){return n.toLocaleString("es-CO",{minimumFractionDigits:1,maximumFractionDigits:1});}
 function lastOf(b,labor){for(var i=0;i<b.lav.length;i++){if(b.lav[i].labor===labor)return b.lav[i];}return null;}
-function fmtLav(x){if(!x)return "Sin registro";var t=x.cuando;if(x.antes)t+=" (antes de la instalación)";if(x.confirmar)t+=" (por confirmar)";return t;}
+function fmtLav(x){return x?x.cuando:"Sin registro";}
 function tile(b){
-  var c=lastOf(b,"Cubierta"),e=lastOf(b,"Cerramiento"),has=c||e,flag=(c&&(c.antes||c.confirmar))||(e&&(e.antes||e.confirmar));
-  var cls=!has?"none":flag?"warn":"ok",txt=!has?"Sin registro de lavado":flag?"Lavado por confirmar":"Con lavado registrado";
+  var has=b.lav.length>0;
+  var cls=has?"ok":"none",txt=has?"Con lavado registrado":"Sin registro de lavado";
   return '<a class="tile" href="#'+b.b+'"><b>Bloque '+b.b+'</b><small>'+area(b.area)+' m²</small><span class="badge '+cls+'">'+txt+'</span></a>';
 }
 function list(q){
@@ -77,12 +77,7 @@ function detail(id){
   var edad=Math.max(0,(now-inst)/MS),falta=(prox-now)/MS;
   var fal=falta>=0?"en "+Math.round(falta)+" meses":"fecha ya cumplida";
   var c=lastOf(b,"Cubierta"),e=lastOf(b,"Cerramiento");
-  var notas=[];
-  b.lav.forEach(function(x){if(x.antes&&notas.indexOf("antes")<0)notas.push("antes");if(x.confirmar&&notas.indexOf("conf")<0)notas.push("conf");});
-  var nh="";
-  if(notas.indexOf("antes")>-1)nh+='<div class="note">Hay lavados registrados con fecha anterior a la instalación del plástico actual. Pueden corresponder al plástico anterior; falta confirmar.</div>';
-  if(notas.indexOf("conf")>-1)nh+='<div class="note">Hay una fecha de lavado por confirmar (el reporte original tiene la fecha en duda).</div>';
-  var hist=b.lav.length?b.lav.map(function(x){return '<div class="row"><span>'+x.labor+(x.cant?' · '+x.cant+' und':'')+'</span><span>'+x.cuando+(x.antes?' *':'')+(x.confirmar?' ?':'')+'</span></div>';}).join(""):'<div class="row"><span>Sin lavados en los reportes</span><span>—</span></div>';
+  var hist=b.lav.length?b.lav.map(function(x){return '<div class="row"><span>'+x.labor+(x.cant?' · '+x.cant+' und':'')+'</span><span>'+x.cuando+'</span></div>';}).join(""):'<div class="row"><span>Sin lavados en los reportes</span><span>—</span></div>';
   document.getElementById("app").innerHTML=
    '<a class="back" href="#">← Todos los bloques</a>'+
    '<div class="card"><p class="big">Bloque '+b.b+'</p><div class="row"><span>Área</span><span>'+area(b.area)+' m²</span></div></div>'+
@@ -93,15 +88,15 @@ function detail(id){
    '<div class="row"><span>Próximo cambio</span><span>'+fd(b.prox)+'<br><small style="font-weight:400;color:var(--mut)">'+fal+'</small></span></div></div>'+
    '<div class="card"><h2>Último lavado</h2>'+
    '<div class="row"><span>Cubierta</span><span>'+fmtLav(c)+'</span></div>'+
-   '<div class="row"><span>Cerramiento</span><span>'+fmtLav(e)+'</span></div>'+nh+'</div>'+
-   '<div class="card"><h2>Historial de lavados</h2>'+hist+'<p class="net" style="margin-top:10px">* anterior a la instalación · ? fecha por confirmar</p></div>';
+   '<div class="row"><span>Cerramiento</span><span>'+fmtLav(e)+'</span></div></div>'+
+   '<div class="card"><h2>Historial de lavados</h2>'+hist+'</div>';
   window.scrollTo(0,0);
 }
 function route(){var h=decodeURIComponent(location.hash.replace("#",""));if(h)detail(h);else home();}
 window.addEventListener("hashchange",route);
 function net(){var n=document.getElementById("net");if(navigator.onLine){n.textContent="";n.className="net";}else{n.textContent="Sin conexión: mostrando los datos guardados en este celular.";n.className="net off";}}
 window.addEventListener("online",net);window.addEventListener("offline",net);
-document.getElementById("foot").textContent="Datos actualizados al "+UPDATED+". Fuente: reportes de lavado firmados 2026 y base PlastiControl 24. Si ves una fecha por confirmar, consulta con mantenimiento.";
+document.getElementById("foot").textContent="Datos actualizados al "+UPDATED+". Fuente: reportes de lavado firmados 2026 y base PlastiControl 24.";
 net();route();
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
 </script>
